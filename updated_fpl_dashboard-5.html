@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FPL 2025/2026 Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    h1 {
+      color: #3A0CA3;
+    }
+    
+    /* Tab styling */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .tab {
+      padding: 10px 20px;
+      cursor: pointer;
+      margin-right: 5px;
+      background: #f1f5f9;
+      border-radius: 6px 6px 0 0;
+      border: 1px solid #ddd;
+      border-bottom: none;
+    }
+    
+    .tab.active {
+      background: #fff;
+      border-bottom: 1px solid white;
+      margin-bottom: -1px;
+      font-weight: bold;
+      color: #3A0CA3;
+    }
+    
+    .tab-content {
+      display: none;
+      padding: 20px;
+      background: white;
+      border-radius: 0 0 5px 5px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    /* Only the active tab content is shown */
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* Player cards */
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    
+    .player-card {
+      background: white;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    .player-card h3 {
+      margin-top: 0;
+      margin-bottom: 5px;
+      color: #3A0CA3;
+    }
+    
+    .position-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    
+    .gkp { background-color: #dcfce7; color: #166534; }
+    .def { background-color: #dbeafe; color: #1e40af; }
+    .mid { background-color: #fef9c3; color: #854d0e; }
+    .fwd { background-color: #fee2e2; color: #b91c1c; }
+    
+    .new-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      background-color: #3A0CA3;
+      color: white;
+      border-radius: 10px;
+      font-size: 10px;
+      margin-left: 5px;
+    }
+    
+    .button {
+      background-color: #3A0CA3;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    .button:hover {
+      background-color: #4361EE;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>FPL 2025/2026 Team Dashboard</h1>
+      <p>Build your ultimate Fantasy Premier League squad</p>
+    </header>
+    
+    <!-- Simple Tab Navigation -->
+    <div class="tabs">
+      <div class="tab active" onclick="openTab(event, 'team')">My Team</div>
+      <div class="tab" onclick="openTab(event, 'players')">Player Database</div>
+      <div class="tab" onclick="openTab(event, 'stats')">Stats</div>
+      <div class="tab" onclick="openTab(event, 'transfers')">Transfers</div>
+    </div>
+    
+    <!-- Tab Contents -->
+    <div id="team" class="tab-content active">
+      <h2>My Team</h2>
+      <p>Your team is currently empty. Add players from the Player Database tab.</p>
+      
+      <!-- Team Budget Section -->
+      <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+        <h3>Team Budget</h3>
+        <p><strong>Budget:</strong> £100.0m</p>
+        <p><strong>Spent:</strong> £0.0m</p>
+        <p><strong>Remaining:</strong> £100.0m</p>
+      </div>
+      
+      <div id="selected-players" class="player-grid">
+        <!-- Selected players will be displayed here -->
+      </div>
+    </div>
+    
+    <div id="players" class="tab-content">
+      <h2>Player Database</h2>
+      <p>Click on a player to add them to your team.</p>
+      
+      <!-- Simple position filter -->
+      <div style="margin-bottom: 20px;">
+        <button class="button" onclick="filterPlayers('all')">All</button>
+        <button class="button" onclick="filterPlayers('GKP')">Goalkeepers</button>
+        <button class="button" onclick="filterPlayers('DEF')">Defenders</button>
+        <button class="button" onclick="filterPlayers('MID')">Midfielders</button>
+        <button class="button" onclick="filterPlayers('FWD')">Forwards</button>
+      </div>
+      
+      <div id="player-database" class="player-grid">
+        <!-- Players will be dynamically added here -->
+      </div>
+    </div>
+    
+    <div id="stats" class="tab-content">
+      <h2>Stats & Analysis</h2>
+      
+      <div style="margin-bottom: 20px;">
+        <h3>Top Performers by Position</h3>
+        
+        <h4>Forwards</h4>
+        <ul>
+          <li>Erling Haaland (£15.0m) - 240 projected points</li>
+          <li>Viktor Gyökeres (£10.0m) - 185 projected points</li>
+          <li>Ollie Watkins (£9.5m) - 180 projected points</li>
+        </ul>
+        
+        <h4>Midfielders</h4>
+        <ul>
+          <li>Mohamed Salah (£13.0m) - 210 projected points</li>
+          <li>Phil Foden (£10.0m) - 195 projected points</li>
+          <li>Bukayo Saka (£10.0m) - 190 projected points</li>
+        </ul>
+        
+        <h4>Defenders</h4>
+        <ul>
+          <li>Trent Alexander-Arnold (£8.0m) - 170 projected points</li>
+          <li>Virgil van Dijk (£7.0m) - 155 projected points</li>
+          <li>William Saliba (£6.5m) - 150 projected points</li>
+        </ul>
+        
+        <h4>Goalkeepers</h4>
+        <ul>
+          <li>Alisson (£6.0m) - 150 projected points</li>
+          <li>David Raya (£6.0m) - 145 projected points</li>
+          <li>Ederson (£6.0m) - 140 projected points</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div id="transfers" class="tab-content">
+      <h2>Transfer Planner</h2>
+      <p>Build your transfer strategy for the upcoming gameweeks.</p>
+      
+      <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+        <h3>Transfer Strategy Tips</h3>
+        <ul>
+          <li><strong>Plan Ahead</strong> - Map out transfers 3-5 gameweeks in advance</li>
+          <li><strong>Price Changes</strong> - Make early transfers to catch price rises</li>
+          <li><strong>Fixture Difficulty</strong> - Target players with favorable upcoming fixtures</li>
+          <li><strong>Wildcard Timing</strong> - Use first wildcard before GW16, save second for double gameweeks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple Tab Switching Function
+    function openTab(evt, tabName) {
+      // Hide all tab content
+      var tabContents = document.getElementsByClassName("tab-content");
+      for (var i = 0; i < tabContents.length; i++) {
+        tabContents[i].classList.remove("active");
+      }
+      
+      // Remove active class from all tabs
+      var tabs = document.getElementsByClassName("tab");
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove("active");
+      }
+      
+      // Show the selected tab content and mark tab as active
+      document.getElementById(tabName).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+
+    // Player data for 2025/26 season
+    const players = [
+      // Premium Forwards
+      { id: 1, name: "Erling Haaland", position: "FWD", team: "MCI", price: 15.0, projectedPoints: 240, isNew: false },
+      { id: 29, name: "Ollie Watkins", position: "FWD", team: "AVL", price: 9.5, projectedPoints: 180, isNew: false },
+      { id: 7, name: "Alexander Isak", position: "FWD", team: "NEW", price: 9.0, projectedPoints: 175, isNew: false },
+      { id: 26, name: "Diogo Jota", position: "FWD", team: "LIV", price: 8.5, projectedPoints: 160, isNew: false },
+      { id: 31, name: "Viktor Gyökeres", position: "FWD", team: "ARS", price: 10.0, projectedPoints: 185, isNew: true },
+      { id: 32, name: "Benjamin Šeško", position: "FWD", team: "MUN", price: 9.0, projectedPoints: 165, isNew: true },
+      { id: 35, name: "Dominic Solanke", position: "FWD", team: "TOT", price: 8.0, projectedPoints: 165, isNew: true },
+      
+      // Premium Midfielders
+      { id: 2, name: "Mohamed Salah", position: "MID", team: "LIV", price: 13.0, projectedPoints: 210, isNew: false },
+      { id: 4, name: "Bukayo Saka", position: "MID", team: "ARS", price: 10.0, projectedPoints: 190, isNew: false },
+      { id: 6, name: "Cole Palmer", position: "MID", team: "CHE", price: 10.5, projectedPoints: 185, isNew: false },
+      { id: 38, name: "Phil Foden", position: "MID", team: "MCI", price: 10.0, projectedPoints: 195, isNew: false },
+      { id: 39, name: "Bruno Fernandes", position: "MID", team: "MUN", price: 9.0, projectedPoints: 170, isNew: false },
+      { id: 41, name: "Son Heung-min", position: "MID", team: "TOT", price: 10.0, projectedPoints: 170, isNew: false },
+      { id: 42, name: "Martin Ødegaard", position: "MID", team: "ARS", price: 9.0, projectedPoints: 165, isNew: false },
+      
+      // Defenders
+      { id: 10, name: "Virgil van Dijk", position: "DEF", team: "LIV", price: 7.0, projectedPoints: 155, isNew: false },
+      { id: 11, name: "William Saliba", position: "DEF", team: "ARS", price: 6.5, projectedPoints: 150, isNew: false },
+      { id: 51, name: "Trent Alexander-Arnold", position: "DEF", team: "LIV", price: 8.0, projectedPoints: 170, isNew: false },
+      { id: 20, name: "Joško Gvardiol", position: "DEF", team: "MCI", price: 6.0, projectedPoints: 145, isNew: false },
+      { id: 121, name: "Riccardo Calafiori", position: "DEF", team: "ARS", price: 6.0, projectedPoints: 140, isNew: true },
+      { id: 57, name: "Noussair Mazraoui", position: "DEF", team: "MUN", price: 5.5, projectedPoints: 125, isNew: true },
+      
+      // Goalkeepers
+      { id: 15, name: "David Raya", position: "GKP", team: "ARS", price: 6.0, projectedPoints: 145, isNew: false },
+      { id: 16, name: "Alisson", position: "GKP", team: "LIV", price: 6.0, projectedPoints: 150, isNew: false },
+      { id: 59, name: "Ederson", position: "GKP", team: "MCI", price: 6.0, projectedPoints: 140, isNew: false },
+      { id: 62, name: "Diogo Costa", position: "GKP", team: "MUN", price: 5.5, projectedPoints: 130, isNew: true }
+    ];
+    
+    // Filter players by position
+    function filterPlayers(position) {
+      const databaseDiv = document.getElementById('player-database');
+      databaseDiv.innerHTML = ''; // Clear current display
+      
+      // Filter players
+      const filteredPlayers = position === 'all' 
+        ? players 
+        : players.filter(player => player.position === position);
+      
+      // Display filtered players
+      filteredPlayers.forEach(player => {
+        const playerCard = createPlayerCard(player);
+        databaseDiv.appendChild(playerCard);
+      });
+    }
+    
+    // Create player card element
+    function createPlayerCard(player) {
+      const card = document.createElement('div');
+      card.className = 'player-card';
+      
+      // Create New badge if player is new
+      const newBadge = player.isNew ? '<span class="new-badge">NEW</span>' : '';
+      
+      card.innerHTML = `
+        <h3>${player.name} ${newBadge}</h3>
+        <span class="position-tag ${player.position.toLowerCase()}">${player.position}</span>
+        <p><strong>Team:</strong> ${player.team}</p>
+        <p><strong>Price:</strong> £${player.price.toFixed(1)}m</p>
+        <p><strong>Projected Points:</strong> ${player.projectedPoints}</p>
+        <button class="button" onclick="addPlayer(${player.id})">Add to Team</button>
+      `;
+      
+      return card;
+    }
+    
+    // Selected players array
+    let selectedPlayers = [];
+    let budget = 100.0;
+    let spent = 0.0;
+    
+    // Add player to team
+    function addPlayer(playerId) {
+      // Find player
+      const player = players.find(p => p.id === playerId);
+      if (!player) return;
+      
+      // Check if already selected
+      if (selectedPlayers.some(p => p.id === playerId)) {
+        alert('This player is already in your team!');
+        return;
+      }
+      
+      // Check budget
+      if (player.price > (budget - spent)) {
+        alert(`Not enough budget! You need £${player.price}m but only have £${(budget - spent).toFixed(1)}m remaining.`);
+        return;
+      }
+      
+      // Add player to selected
+      selectedPlayers.push(player);
+      spent += player.price;
+      
+      // Update UI
+      updateTeamDisplay();
+    }
+    
+    // Remove player from team
+    function removePlayer(playerId) {
+      const playerIndex = selectedPlayers.findIndex(p => p.id === playerId);
+      if (playerIndex === -1) return;
+      
+      const player = selectedPlayers[playerIndex];
+      selectedPlayers.splice(playerIndex, 1);
+      spent -= player.price;
+      
+      // Update UI
+      updateTeamDisplay();
+    }
+    
+    // Update team display
+    function updateTeamDisplay() {
+      const teamDiv = document.getElementById('selected-players');
+      teamDiv.innerHTML = '';
+      
+      if (selectedPlayers.length === 0) {
+        teamDiv.innerHTML = '<p>No players selected yet.</p>';
+        return;
+      }
+      
+      selectedPlayers.forEach(player => {
+        const card = document.createElement('div');
+        card.className = 'player-card';
+        
+        card.innerHTML = `
+          <h3>${player.name}</h3>
+          <span class="position-tag ${player.position.toLowerCase()}">${player.position}</span>
+          <p><strong>Team:</strong> ${player.team}</p>
+          <p><strong>Price:</strong> £${player.price.toFixed(1)}m</p>
+          <button class="button" style="background-color: #dc2626;" onclick="removePlayer(${player.id})">Remove</button>
+        `;
+        
+        teamDiv.appendChild(card);
+      });
+      
+      // Update budget display
+      const budgetInfos = document.querySelectorAll('.container strong');
+      if (budgetInfos.length >= 3) {
+        budgetInfos[1].nextSibling.textContent = ` £${spent.toFixed(1)}m`;
+        budgetInfos[2].nextSibling.textContent = ` £${(budget - spent).toFixed(1)}m`;
+      }
+    }
+    
+    // Initialize - load players when page loads
+    window.onload = function() {
+      filterPlayers('all');
+    };
+  </script>
+</body>
+</html>
